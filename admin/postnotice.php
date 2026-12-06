@@ -5,6 +5,11 @@
 
 session_start();
 
+if (empty($_SESSION['id_admin'])) {
+    header("Location: index.php");
+    exit();
+}
+
 
 //Including Database Connection From db.php file to avoid rewriting in all files
 require_once("../db.php");
